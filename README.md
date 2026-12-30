@@ -12,6 +12,14 @@ There is no upper bound on an individual row or column sum. The project proves t
 
 A [finite-field construction](SparseDet/Sharpness.lean) realizes the bound on every multiple of a plane size. For instance the maximum at order 614 with at most 11,052 ones is exactly $(18\cdot17^{153})^2$.
 
+## Priority claim · 30 December 2026
+
+**To the best of our knowledge, this project gives the first proof of the projective-plane tangent bound for every real density parameter $r\ge 3$ with no restrictions on individual row or column sums, and the first Lean formalization of that full-range result.** The [affine inequality](SparseDet/Paper.lean) holds for any total number of ones. The power bound above follows when the total is at most $rn$. For each fixed integer $r\ge3$, the [stability theorem](SparseDet/Bound.lean) also gives a positive loss in the log determinant per column outside isolated plane components.
+
+The claim concerns the extension to the full range. [Tripodo, Theorem 1](https://hexagonmath.org/pdf/2610.00457v2#page=2) proved the affine inequality for integers 3 through 14 and [reported a separate result at 16](https://hexagonmath.org/pdf/2610.00457v2#page=10). [Iyer, Section 8](https://github.com/srijitiyer/sparse-01-permanent-determinant/blob/339f9eeff2d9c8860a51b0699fbeb9ae006ec325/paper/main.tex#L205-L213) obtained the plane constant for every integer degree under two-sided regularity. The plane examples are classical.
+
+This claim is based on a search of public sources through 30 December 2026. Priority remains open to correction. Please point out earlier results with a dated reference and the precise theorem. See the [proof guide](REVIEW.md) for scope and the [status statement](#status) for AI use and authorship.
+
 ## Reproduce the checks
 
 Use the pinned Lean 4.37.1 toolchain and Mathlib revision in the manifest. From a fresh checkout, download the library cache and build the project.
