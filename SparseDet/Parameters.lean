@@ -1,5 +1,9 @@
-import SparseDet.TotalCost
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import SparseDet.TotalCost
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-! The derivative of the plane constant and its real-power formulation. -/
 

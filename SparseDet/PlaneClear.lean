@@ -1,6 +1,10 @@
-import SparseDet.Loss
-import SparseDet.DenDefs
-import SparseDet.LocalPlane
+module
+
+public import SparseDet.Loss
+public import SparseDet.DenDefs
+public import SparseDet.LocalPlane
+
+@[expose] public section
 
 /-! A single projective plane block has a common inverse denominator, even if
     the other components have no design structure. -/

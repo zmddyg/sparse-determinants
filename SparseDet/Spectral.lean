@@ -1,4 +1,8 @@
-import SparseDet.Gram
+module
+
+public import SparseDet.Gram
+
+@[expose] public section
 
 /-! Orthogonal diagonalization and the log determinant of the row-normalized Gram matrix. -/
 

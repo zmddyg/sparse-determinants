@@ -1,4 +1,8 @@
-import SparseDet.DenDefs
+module
+
+public import SparseDet.DenDefs
+
+@[expose] public section
 
 /-! Integral adjugates and common denominators of inverse matrices. -/
 

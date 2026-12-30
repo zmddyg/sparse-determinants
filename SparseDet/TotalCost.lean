@@ -1,4 +1,8 @@
-import SparseDet.Loss
+module
+
+public import SparseDet.Loss
+
+@[expose] public section
 
 /-!
 # Summing the costs

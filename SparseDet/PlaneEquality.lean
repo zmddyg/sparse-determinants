@@ -1,5 +1,9 @@
-import SparseDet.Spectral
-import SparseDet.LocalPlane
+module
+
+public import SparseDet.Spectral
+public import SparseDet.LocalPlane
+
+@[expose] public section
 
 /-! The determinant and total weight of a union of projective plane components. -/
 

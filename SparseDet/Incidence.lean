@@ -1,4 +1,8 @@
-import SparseDet.LocalPlane
+module
+
+public import SparseDet.LocalPlane
+
+@[expose] public section
 
 /-! An isolated projective plane as a finite incidence design.
 

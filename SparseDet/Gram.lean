@@ -1,4 +1,8 @@
-import SparseDet.Definitions
+module
+
+public import SparseDet.Definitions
+
+@[expose] public section
 
 /-! Degree counts, row sums and the column cost for the one-sided Gram matrix. -/
 

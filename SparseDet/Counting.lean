@@ -1,4 +1,8 @@
-import SparseDet.Loss
+module
+
+public import SparseDet.Loss
+
+@[expose] public section
 
 /-! Count columns outside plane blocks using the Gram mass of bad columns. -/
 

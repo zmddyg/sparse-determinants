@@ -1,6 +1,10 @@
-import SparseDet.Flow
-import SparseDet.Spectral
-import SparseDet.ScalarPath
+module
+
+public import SparseDet.Flow
+public import SparseDet.Spectral
+public import SparseDet.ScalarPath
+
+@[expose] public section
 
 /-!
 # From a pointwise resolvent estimate to the logarithmic determinant

@@ -1,8 +1,12 @@
-import SparseDet.Comparison
-import SparseDet.TotalCost
-import SparseDet.BadMass
-import SparseDet.Counting
-import SparseDet.LocalPlane
+module
+
+public import SparseDet.Comparison
+public import SparseDet.TotalCost
+public import SparseDet.BadMass
+public import SparseDet.Counting
+public import SparseDet.LocalPlane
+
+@[expose] public section
 
 /-!
 # Total-budget bound and linear stability

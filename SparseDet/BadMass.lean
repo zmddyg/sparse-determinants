@@ -1,4 +1,8 @@
-import SparseDet.Loss
+module
+
+public import SparseDet.Loss
+
+@[expose] public section
 
 /-! Bounding the total degree of bad columns by the first three losses. -/
 
@@ -75,7 +79,8 @@ private theorem irregular_hit (hb : Binary C) (hn : C.det ≠ 0) (hr : 3 ≤ r)
   have hd := row_pos hb hn i
   have hterm : (r / row C i - 1)^2 ≤ U C r j := by
     have h : C i j * (r / row C i - 1)^2 ≤ U C r j :=
-      single_le_sum (fun k _ => mul_nonneg (hb.entry_nonneg k j) (sq_nonneg _)) (mem_univ i)
+      single_le_sum (fun k _ => mul_nonneg (hb.entry_nonneg k j)
+        (sq_nonneg (r / row C k - 1))) (mem_univ i)
     simpa only [hij, one_mul] using h
   have hl : 1 ≤ (r+1)^2 * (r / row C i - 1)^2 := by
     rw [show r / row C i - 1 = -(row C i - r) / row C i by field_simp; ring,

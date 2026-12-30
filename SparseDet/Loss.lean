@@ -1,6 +1,10 @@
-import SparseDet.Gram
-import SparseDet.RowBound
-import SparseDet.Supporting
+module
+
+public import SparseDet.Gram
+public import SparseDet.RowBound
+public import SparseDet.Supporting
+
+@[expose] public section
 
 /-! Loss terms and the incidence formulation of isolated projective plane components. -/
 

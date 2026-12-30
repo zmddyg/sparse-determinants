@@ -1,4 +1,6 @@
-import SparseDet
+module
+
+public import SparseDet
 
 /-! Print the exact statements and their transitive axiom dependencies. -/
 

@@ -1,8 +1,12 @@
-import SparseDet.Paper
-import SparseDet.Cramer
-import SparseDet.PlaneClear
-import SparseDet.Complement
-import SparseDet.PlaneRate
+module
+
+public import SparseDet.Paper
+public import SparseDet.Cramer
+public import SparseDet.PlaneClear
+public import SparseDet.Complement
+public import SparseDet.PlaneRate
+
+@[expose] public section
 
 /-!
 # The least common denominator of the inverse

@@ -1,7 +1,11 @@
-import SparseDet.Bound
-import SparseDet.Parameters
-import SparseDet.Incidence
-import SparseDet.PlaneEquality
+module
+
+public import SparseDet.Bound
+public import SparseDet.Parameters
+public import SparseDet.Incidence
+public import SparseDet.PlaneEquality
+
+@[expose] public section
 
 /-!
 # The principal statements with the notation of the manuscript

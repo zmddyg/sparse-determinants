@@ -1,4 +1,8 @@
-import SparseDet.Loss
+module
+
+public import SparseDet.Loss
+
+@[expose] public section
 
 /-! Centered Gram columns and the local criterion for a plane block. -/
 

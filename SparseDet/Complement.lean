@@ -1,5 +1,9 @@
-import SparseDet.Incidence
-import SparseDet.DenDefs
+module
+
+public import SparseDet.Incidence
+public import SparseDet.DenDefs
+
+@[expose] public section
 
 /-! Deleting an isolated incidence design preserves the budget and allows
 denominators of the inverse outside the design to be computed on the complement. -/

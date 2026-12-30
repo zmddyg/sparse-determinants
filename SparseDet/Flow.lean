@@ -1,5 +1,9 @@
-import SparseDet.Loss
-import SparseDet.Pointwise
+module
+
+public import SparseDet.Loss
+public import SparseDet.Pointwise
+
+@[expose] public section
 
 /-! Restrict the energy to pairs of columns of degree exactly `r`. -/
 

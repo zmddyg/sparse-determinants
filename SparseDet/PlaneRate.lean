@@ -1,4 +1,8 @@
-import SparseDet.Parameters
+module
+
+public import SparseDet.Parameters
+
+@[expose] public section
 
 /-! The rate of the common denominator contributed by the plane components. -/
 

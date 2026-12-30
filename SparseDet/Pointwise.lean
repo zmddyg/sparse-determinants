@@ -1,4 +1,8 @@
-import SparseDet.Definitions
+module
+
+public import SparseDet.Definitions
+
+@[expose] public section
 
 /-! The diagonal comparison with its Dirichlet energy, before integration. -/
 

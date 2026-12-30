@@ -1,5 +1,9 @@
-import SparseDet.Definitions
-import SparseDet.ScalarPath
+module
+
+public import SparseDet.Definitions
+public import SparseDet.ScalarPath
+
+@[expose] public section
 
 /-!
 # The supporting plane
