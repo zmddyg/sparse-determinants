@@ -1,0 +1,128 @@
+{
+  "status": "accepted",
+  "utc": "2026-12-30T09:02:42.593015+00:00",
+  "roots": [
+    "SparseDet.all_densities",
+    "SparseDet.total_budget",
+    "SparseDet.mean_density",
+    "SparseDet.equality_iff_designs",
+    "SparseDet.budget_equality_iff",
+    "SparseDet.stability",
+    "SparseDet.inverse_denominator",
+    "SparseDet.field_sharp",
+    "SparseDet.exact_614"
+  ],
+  "permitted": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "expected_checks": [
+    "lean",
+    "paranoid",
+    "nanoda",
+    "con-ron",
+    "con-leche",
+    "lean4lean"
+  ],
+  "checks": {
+    "lean": "accepted",
+    "paranoid": "accepted",
+    "nanoda": "accepted",
+    "con-ron": "accepted",
+    "con-leche": "accepted",
+    "lean4lean": "accepted"
+  },
+  "version": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "sources": {
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lakefile.toml": "094981d4b3afd1043b6b4552afb7463dc9f18a5239fd2c460a6d8a16e6d66e8b",
+    "lake-manifest.json": "c70cf8a955316db6bce3f85ae29140e21c792d802bc1a9990734840d683eb592",
+    "SparseDet.lean": "c38c6a470052e5a7c56e1dafcee1b86412b32e67e827d939a2e1bbb32f9ce591",
+    "Audit.lean": "0481f8f38c77b802621f9c1f8af2c5fc6fb550936c6506d2b7c9413526642be7",
+    "checks/statements.txt": "7e261606fc4e3ed79db4d3541b75cceaca58c3adf3d21d10e91a27162ca2a131",
+    "checks/kernel_replay.py": "63dfce1796a1d912c6114bff074972a20fa0e4bf8f572d6df84eb0d8216f6f5b",
+    "SparseDet/BadMass.lean": "0c5a08fe1e07628059ebb5f1cb1c985b8a2539e80ccd2b424bf782d8674c6b48",
+    "SparseDet/Bound.lean": "d4c3be26125c8b8f101277c37307ca340fd6b594b946b653f09ce0ec163b8582",
+    "SparseDet/Comparison.lean": "1b1a107e03fc7955349adcc0ceeed96a20947cf01a9d21e297342a16ca757a2a",
+    "SparseDet/Complement.lean": "bef7215b477d8adbe1287cad8c227ac48423fb5fd46cb94eee3959fcc32044bc",
+    "SparseDet/Copies.lean": "7fffde14874a6a9264aa104868469f506dca7a0404effd029b29093397a63ccd",
+    "SparseDet/Counting.lean": "1ac37d40db92ab1850ddd3f1e58a2c72eb2f9ced482e09ac1921aca7e6dac766",
+    "SparseDet/Cramer.lean": "8cf3a7452a17fc9e2ee5f210a21613010577bf94086e4988263020fe68d056c6",
+    "SparseDet/Definitions.lean": "acee72214e3dd9f736bad426504ff8a6a4227bcbf2c3e2adada068ac0243d05a",
+    "SparseDet/DenDefs.lean": "79ce28bf60c82ef0e7117b1cf7e0ab8c624962f83fcb1545f653df556dac46db",
+    "SparseDet/Denominator.lean": "d11b9dfe8be86cf0eff48719cb568028aa5cf0a5a3bdccff3bdda8757c80ddad",
+    "SparseDet/FieldPlane.lean": "d65f959bc998c5507300217d2b43f7d983a8c32fed5df0460d7d93bc292ac053",
+    "SparseDet/Flow.lean": "a66ad34c4f36943c1901385eaf93b45557615e2a3a6da095dc271bf625627c6f",
+    "SparseDet/Gram.lean": "ac53d31d3d68beca5e49bedf1461afc493325fbc28bf05d778b0a8946dee9358",
+    "SparseDet/Incidence.lean": "fbd0a8d1d888814fa648908a076f3eb0c48dee9be994de9767de43b196077ad6",
+    "SparseDet/LocalPlane.lean": "afc1854b7b81295bdeb9abbf51c062e005d7f4b240c6bee664b225e835a82684",
+    "SparseDet/Loss.lean": "2f5fdfc44f6c2ce66468961845bd2a802b4c210e5bb5336cbda5ad2935c0b4ab",
+    "SparseDet/Paper.lean": "3cf7c676266f7ef3d694ed34aeb35ed6d7861086742ff8b8b243736e31dc4bca",
+    "SparseDet/Parameters.lean": "429a7b0809a395f7d943cc891173451363f41d5e59768ffefedd9eacade00daa",
+    "SparseDet/PlaneClear.lean": "d7ff8474921993e45c2b29c3683578371f47196d0967cb9431a758301f250a6b",
+    "SparseDet/PlaneEquality.lean": "72f018b31a147bac2007023a8987bcf9248acb61dbb1a505a0150473e3b09521",
+    "SparseDet/PlaneRate.lean": "693860671f3164829f2d192fd42409d4dd6b4776d5d1fd868c78bdcb1480999c",
+    "SparseDet/Pointwise.lean": "90656cf67f011698fe544f967df3bf0b2dcce1460944598914076c0797bf5016",
+    "SparseDet/RowBound.lean": "7a5350f52bf2423604402c625a7316046ef9b8569a4f41cc625c8ae488ef637d",
+    "SparseDet/ScalarPath.lean": "e388154242289bf5478f14b378dc87351c816e2501d6454fbad7bb1acd59c562",
+    "SparseDet/Sharpness.lean": "5e25fcbc8f7939aaedf83a3a0d446b5e577c42d74180336085d709bf5b664fc3",
+    "SparseDet/Spectral.lean": "2dddeacd08b5044f3b1783226820f726e5b09634281b3a25c0da18ab363699e3",
+    "SparseDet/Supporting.lean": "c81894081246c2dd347bdf889405bf77ebf7b64ab8455310a96befc572a4ffd6",
+    "SparseDet/TotalCost.lean": "91559bab9857f5d37b40ee17ae82d8db1471ada6a926b4a614e38b06679178f0"
+  },
+  "observed": {
+    "SparseDet.all_densities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.total_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.mean_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.equality_iff_designs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.budget_equality_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.stability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.inverse_denominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.field_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDet.exact_614": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "export_bytes": 264767652,
+  "export_sha256": "7fe73c47ddbb7d2646d9dc2632c0adf0ecb619db85400764178ddf4884c5b8e2",
+  "export_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

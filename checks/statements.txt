@@ -1,0 +1,50 @@
+SparseDet.all_densities {n : ℕ} {C : SparseDet.Mat n} {r : ℝ} (hb : SparseDet.Binary C) (hr : 3 ≤ r) :
+  0 < deriv SparseDet.ell r ∧
+    |Matrix.det C| ≤ Real.exp (↑n * SparseDet.ell r + deriv SparseDet.ell r * (SparseDet.weight C - r * ↑n))
+SparseDet.total_budget {n : ℕ} {C : SparseDet.Mat n} {r : ℝ} (hb : SparseDet.Binary C) (hr : 3 ≤ r)
+  (hw : SparseDet.weight C ≤ r * ↑n) :
+  |Matrix.det C| ≤ (r * (r - 1) ^ ((r ^ 2 - r + 1 - 1) / 2)) ^ (↑n / (r ^ 2 - r + 1))
+SparseDet.mean_density {n : ℕ} {C : SparseDet.Mat n} (hb : SparseDet.Binary C) (hr : 3 ≤ SparseDet.weight C / ↑n) :
+  |Matrix.det C| ≤ Real.exp (↑n * SparseDet.ell (SparseDet.weight C / ↑n))
+SparseDet.equality_iff_designs {n : ℕ} {C : SparseDet.Mat n} {r : ℝ} (hb : SparseDet.Binary C) (hr : 3 ≤ r) :
+  |Matrix.det C| = Real.exp (↑n * SparseDet.ell r + deriv SparseDet.ell r * (SparseDet.weight C - r * ↑n)) ↔
+    ∀ (j : Fin n), ∃ I S, j ∈ S ∧ SparseDet.IncidenceDesign C r I S
+SparseDet.budget_equality_iff {n : ℕ} {C : SparseDet.Mat n} {r : ℝ} (hb : SparseDet.Binary C) (hr : 3 ≤ r)
+  (hw : SparseDet.weight C ≤ r * ↑n) :
+  |Matrix.det C| = Real.exp (↑n * SparseDet.ell r) ↔ ∀ (j : Fin n), SparseDet.OnPlane C r j
+SparseDet.stability (q : ℕ) (hq : 3 ≤ q) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ {n : ℕ} (C : SparseDet.Mat n),
+        SparseDet.Binary C →
+          |Matrix.det C| ≤
+            Real.exp
+              (↑n * SparseDet.ell ↑q + deriv SparseDet.ell ↑q * (SparseDet.weight C - ↑q * ↑n) -
+                ε * ↑(SparseDet.outside C ↑q))
+SparseDet.inverse_denominator (q : ℕ) (hq : 3 ≤ q) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ {n : ℕ} (C : SparseDet.Mat n),
+        SparseDet.Binary C →
+          Matrix.det C ≠ 0 →
+            SparseDet.weight C ≤ ↑q * ↑n → ∃ d, SparseDet.IsLeastDen C⁻¹ d ∧ ↑d ≤ Real.exp ((SparseDet.ell ↑q - δ) * ↑n)
+SparseDet.field_sharp (K : Type) [Field K] [Fintype K] (t n : ℕ)
+  (hn : n = t * (Fintype.card K ^ 2 + Fintype.card K + 1)) :
+  ∃ C,
+    SparseDet.Binary C ∧
+      SparseDet.weight C = (↑(Fintype.card K) + 1) * ↑n ∧
+        |Matrix.det C| = Real.exp (↑n * SparseDet.ell (↑(Fintype.card K) + 1)) ∧
+          ∀ (A : SparseDet.Mat n),
+            SparseDet.Binary A → SparseDet.weight A ≤ (↑(Fintype.card K) + 1) * ↑n → |Matrix.det A| ≤ |Matrix.det C|
+SparseDet.exact_614 :
+  IsGreatest {x | ∃ C, (∀ (i j : Fin 614), C i j = 0 ∨ C i j = 1) ∧ ∑ i, ∑ j, C i j ≤ 11052 ∧ x = |C.det|}
+    ((18 * 17 ^ 153) ^ 2)
+'SparseDet.all_densities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.total_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.mean_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.equality_iff_designs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.budget_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.inverse_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.field_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseDet.exact_614' depends on axioms: [propext, Classical.choice, Quot.sound]

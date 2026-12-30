@@ -11,6 +11,8 @@ public import SparseDet
 #check SparseDet.budget_equality_iff
 #check SparseDet.stability
 #check SparseDet.inverse_denominator
+#check SparseDet.field_sharp
+#check SparseDet.exact_614
 #print axioms SparseDet.all_densities
 #print axioms SparseDet.total_budget
 #print axioms SparseDet.mean_density
@@ -18,3 +20,5 @@ public import SparseDet
 #print axioms SparseDet.budget_equality_iff
 #print axioms SparseDet.stability
 #print axioms SparseDet.inverse_denominator
+#print axioms SparseDet.field_sharp
+#print axioms SparseDet.exact_614

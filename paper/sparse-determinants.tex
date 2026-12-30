@@ -1,4 +1,4 @@
-% Master file. Compile twice with pdflatex or use tectonic main.tex.
+% Compile with tectonic sparse-determinants.tex or run pdflatex until references stabilize.
 \documentclass[11pt,reqno]{amsart}
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{mathtools,amssymb,booktabs,microtype}
@@ -33,7 +33,7 @@
 \newcommand{\floor}[1]{\lfloor #1\rfloor}
 \newcommand{\ceil}[1]{\lceil #1\rceil}
 \title[Binary determinants under a total budget]{Binary determinants under a total budget of ones}
-\date{29 December 2026 \quad$\cdot$\quad Proof extract for review}
+\date{30 December 2026 \quad$\cdot$\quad Proof extract for review}
 \subjclass[2020]{Primary 15A15. Secondary 05B25, 05C65}
 \keywords{Sparse binary matrices, projective planes, determinants, stability}
 \begin{document}
@@ -64,7 +64,9 @@ Let $C$ be any binary matrix of order $n$ with $w$ ones. For all real $r\ge3$,
 Equality holds at positive order exactly for direct sums, up to row and column permutations, of incidence matrices of projective planes of order $r-1$. For every integer $r\ge3$ there is a constant $\epsilon_r>0$ such that for nonsingular $C$ the exponent in \eqref{eq:alltangent} can be decreased by $\epsilon_r N_r(C)$.
 \end{theorem}
 
-For context, see Scheinerman \cite[Section 9]{Schein} and Semonsen \cite[Section 3.1]{Sem} on fixed row sums, and Araujo, Balogh and Wang \cite[Theorem 3 and Section 6]{ABW} on total sparsity. At density three see also Kang \cite{Kang} and Iyer \cite[Theorem 4]{Iyer}. For the special case in which all row and column sums equal the same integer $r$, the spectral lemma of Iyer \cite[Section 8]{Iyer} already gives the plane constant at every $r\ge3$. Tripodo \cite[Theorem 1]{Tripodo} proved the same affine bound for every $w$, including the equality cases, at integer densities $3\le r\le14$. He reports a separate result for $r=16$ in Section 8. His argument uses a normalized Gram matrix and Hermite interpolation of the logarithm. We normalize on one side only. The resulting Gram matrix admits a \emph{diagonal} upper bound with unequal entries. Inverting after a scalar shift keeps the individual column degrees visible in the remainder of the logarithm. This gives an analytic proof for every real $r\ge3$ without a finite degree check. The loss in the inverse comparison also controls the total size of the exceptional components.
+For instance, take $r=18$ and $n=614$. Among all binary matrices of this order with at most $11052$ ones, the largest absolute determinant is $(18\cdot17^{153})^2$. Indeed the points and lines of the projective plane over $\mathbb F_{17}$ give a block of order $307$ with $18$ ones per row. Two copies attain the bound. The same construction works at every multiple of the block size over any finite field.
+
+For context, see Scheinerman \cite[Section 9]{Schein} and Semonsen \cite[Section 3.1]{Sem} on fixed row sums, and Araujo, Balogh and Wang \cite[Theorem 3 and Section 6]{ABW} on total sparsity. At density three, see also Kang \cite{Kang} and Iyer \cite[Theorem 4]{Iyer}. For the special case in which all row and column sums equal the same integer $r$, the spectral lemma of Iyer \cite[Section 8]{Iyer} already gives the plane constant at every $r\ge3$. Tripodo \cite[Theorem 1]{Tripodo} proved the same affine bound for every $w$, including the equality cases, at integer densities $3\le r\le14$. He reports a separate result for $r=16$ in Section 8. His argument uses a normalized Gram matrix and Hermite interpolation of the logarithm. We normalize on one side only. The resulting Gram matrix admits a \emph{diagonal} upper bound with unequal entries. Inverting after a scalar shift keeps the individual column degrees visible in the remainder of the logarithm. This gives an analytic proof for every real $r\ge3$ without a finite degree check. The loss in the inverse comparison also controls the total size of the exceptional components.
 
 \subsection{The diagonal comparison}
 The determinant bound is strict for a singular matrix, so assume $C$ nonsingular. Write $d_i,b_j$ for its row and column sums, and let $i\sim j$ mean $C_{ij}=1$. Put
@@ -167,7 +169,7 @@ Indeed $\sum_j(m_j-r)=0$, $\log a+1/a-cv=2\ell(r)$ and direct differentiation gi
 \[
  2\ell'(r)=2/r-1/a+(2r-1)c=1/r+c(v\lambda/r-1)>0 .
 \]
-Here $f'(R)$ differentiates in the argument with $a$ fixed, so $c\lambda=(2Rc-1/a)/v$. This proves \eqref{eq:alltangent}. For nonintegral $r$ equality is impossible by the first term of $\mathcal E$.
+Here $f'(R)$ differentiates in the argument with $a$ fixed, so $c\lambda=(2Rc-1/a)/v$. This proves \eqref{eq:alltangent}. For nonintegral $r$ at positive order, equality is impossible by the first term of $\mathcal E$.
 
 Suppose now $r$ is integral. Remove all projective-plane components of order $r-1$, which contribute equality and zero loss. Write $n'$ for the order left. Call a column good if it has degree $r$, all rows meeting it have degree $r$ and it meets any other column at most once. Call columns neighbors when they meet. We show that all but $O_r(\mathcal E)$ columns are good and have only good neighbors.
 
@@ -188,7 +190,7 @@ Remove the plane components. The same budget per column on average holds on the 
 \end{proof}
 
 \subsection*{Status}
-This is a self-contained reading copy of part of \emph{Realizing fractional covering numbers with few edges}. It is not a separate submission. Generative AI systems produced the derivations and text. Independent human verification is pending.
+This note is a self-contained extract of \emph{Realizing fractional covering numbers with few edges}. A Lean 4.37.1 development proves the theorem and corollary. It compares derivatives on a finite interval and uses a smaller positive row coefficient, retaining only the energy of pairs of columns of degree $r$. Equality is stated using isolated incidence designs. Generative AI systems produced the arguments, text and Lean code. Human review of the claims and their priority is pending.
 
 \begin{thebibliography}{99}
 \bibitem{ABW}

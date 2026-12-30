@@ -1,23 +1,41 @@
-# Sparse binary determinants under a total budget of ones
+# Binary determinants under a total budget of ones
 
-Private working copy. Authorship and release are pending review. This repository has not been submitted for publication.
+[Four-page manuscript](paper/sparse-determinants.pdf) · [LaTeX](paper/sparse-determinants.tex) · [Lean statements](checks/statements.txt) · [Proof guide](REVIEW.md) · [中文复核说明](中文复核说明.md)
 
-[Read the four-page manuscript](paper/sparse-determinants.pdf) or [inspect its self-contained TeX source](paper/sparse-determinants.tex). It is an extract of a larger manuscript on fractional covers. Credit to earlier work, especially Tripodo's integer-density theorem, appears with the argument.
+The [main theorem](SparseDet/Paper.lean) bounds the absolute determinant of a binary matrix of order $n$ whose entries sum to at most $rn$. For every **real** $r\ge3$, with $v=r^2-r+1$, the bound is
 
-## Formalization
+$$
+|\det C| \le \left(r(r-1)^{(v-1)/2}\right)^{n/v}.
+$$
 
-[The main statements](SparseDet/Paper.lean) are proved for all real densities at least three with no regularity condition on individual row or column sums. The stronger stability bound has an integer density and a constant independent of the matrix order. [The corollary](SparseDet/Denominator.lean) controls the least common denominator of the inverse. These statements concern the four-page determinant extract only.
+There is no upper bound on an individual row or column sum. The project proves the stronger tangent inequality, the equality characterization by isolated incidence designs, stability for each integer density and a [strict gap for inverse denominators](SparseDet/Denominator.lean).
 
-The proof uses derivatives on a compact interval in place of improper matrix integration. It retains only the energy of pairs of columns of the given degree. This yields sufficient slack for stability without a claim that every intermediate constant is identical to the one in the manuscript.
+A [finite-field construction](SparseDet/Sharpness.lean) realizes the bound on every multiple of a plane size. For instance the maximum at order 614 with at most 11,052 ones is exactly $(18\cdot17^{153})^2$.
 
-The Lean project pins Mathlib and its toolchain. To build the checked files, run
+## Reproduce the checks
+
+Use the pinned Lean 4.37.1 toolchain and Mathlib revision in the manifest. From a fresh checkout, download the library cache and build the project.
 
 ```sh
-lake exe cache get Mathlib.Analysis.Matrix.Spectrum Mathlib.Analysis.Matrix.PosDef Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Tactic
+lake exe cache get Mathlib.Analysis.Matrix.Spectrum Mathlib.Analysis.Matrix.PosDef Mathlib.Analysis.SpecialFunctions.Log.Deriv Mathlib.Analysis.Calculus.Deriv.MeanValue Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Algebra.Field.ZMod Mathlib.Tactic
 lake build SparseDet
-lake env lean Audit.lean
+lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The separate command `python -B checks/sparse_probe.py` verifies twelve finite instances by rational arithmetic and rigorously bounded logarithm series. It is a cross-check and plays no role as a proof of a universal claim.
+The [audit](Audit.lean) prints nine statements and their transitive axiom dependencies. Each uses only `propext`, `Classical.choice` and `Quot.sound`. The [local verification record](checks/replay.json) includes the source hashes, expected and observed axioms, export digest and the outcome of each replay.
 
-Generative AI was used for the mathematical development, exposition and verification code. Human verification of the research claims and priority is pending. The account that hosts this repository is not an authorship statement.
+To repeat the export and kernel checks on trusted sources, use Python 3.10 or newer. No additional Python packages are needed.
+
+```sh
+lake env python -B checks/kernel_replay.py --all --report scratch/local-replay.json
+```
+
+The script first checks build freshness and the recorded statements. It exports the named proofs together with their dependencies and runs Lean, Lean paranoid, Nanoda, Con-Ron, Con-Leche and Lean4Lean sequentially. The export is temporary. Omit `--all` for the default Lean kernel alone. These are local checks of one proof export. They do not involve an external proof registry or a sandboxed third-party certification.
+
+For a lightweight independent calculation, `python -B checks/sparse_probe.py` verifies twelve finite examples with exact rational arithmetic and enclosures for logarithms. The formal proof does not depend on these tests.
+
+## Status
+
+Private research draft. The four-page note dates from 30 December 2026. Its formal proof compares derivatives on a finite interval and uses weaker intermediate loss terms, as detailed in the [proof guide](REVIEW.md). The rest of the longer fractional-covers manuscript is outside the scope of this repository.
+
+Generative AI produced the mathematical development, exposition and verification code. Independent human review of the mathematics, correspondence of the formal statements, prior work and authorship is pending. The hosting account is not an authorship statement. This work has not been submitted for publication.
