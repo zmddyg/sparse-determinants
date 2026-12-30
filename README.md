@@ -36,6 +36,6 @@ For a lightweight independent calculation, `python -B checks/sparse_probe.py` ve
 
 ## Status
 
-Private research draft. The four-page note dates from 30 December 2026. Its formal proof compares derivatives on a finite interval and uses weaker intermediate loss terms, as detailed in the [proof guide](REVIEW.md). The rest of the longer fractional-covers manuscript is outside the scope of this repository.
+Public research draft for independent review. The [verified snapshot](https://github.com/zmddyg/sparse-determinants/tree/397cdf63c1172ff50bb9c2602d60c6ef53777c7e) contains the four-page note dated 30 December 2026, the Lean sources and the [nine-theorem replay record](https://github.com/zmddyg/sparse-determinants/blob/397cdf63c1172ff50bb9c2602d60c6ef53777c7e/checks/replay.json). The formal proof compares derivatives on a finite interval and uses weaker intermediate loss terms, as detailed in the [proof guide](REVIEW.md). The rest of the longer fractional-covers manuscript is outside the scope of this repository.
 
 Generative AI produced the mathematical development, exposition and verification code. Independent human review of the mathematics, correspondence of the formal statements, prior work and authorship is pending. The hosting account is not an authorship statement. This work has not been submitted for publication.
