@@ -1,3 +1,4 @@
-import SparseDet.Definitions
-import SparseDet.ScalarPath
-import SparseDet.RowBound
+import SparseDet.Paper
+import SparseDet.Denominator
+
+/-! Entry point for the sparse determinant theorem and the inverse-denominator corollary. -/
