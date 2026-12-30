@@ -1,0 +1,222 @@
+% Master file. Compile twice with pdflatex or use tectonic main.tex.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{mathtools,amssymb,booktabs,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Binary determinants under a total budget of ones}}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\bin}{\{0,1\}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\gam}{\mathcal V}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\title[Binary determinants under a total budget]{Binary determinants under a total budget of ones}
+\date{29 December 2026 \quad$\cdot$\quad Proof extract for review}
+\subjclass[2020]{Primary 15A15. Secondary 05B25, 05C65}
+\keywords{Sparse binary matrices, projective planes, determinants, stability}
+\begin{document}
+\begin{abstract}
+Let $r\ge3$ be real and $v=r^2-r+1$. We prove that an $n$-square binary matrix with at most $rn$ ones has absolute determinant at most $(r(r-1)^{(v-1)/2})^{n/v}$. We obtain the tangent inequality for every number of ones and a stability loss linear in the total order outside plane components for integer $r$. The proof uses a one-sided normalization and a diagonal comparison for shifted inverses.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+Here binary means zero-one, and all logarithms are natural. We write $\one$ for the all-ones vector, $J$ for the all-ones matrix, and $e_j$ for a coordinate vector.
+
+\section{The theorem}
+
+The determinant estimate uses only the \emph{total} number of ones. Neither the row sums nor the column sums need be bounded. A projective plane of order $r-1$ has $v=r^2-r+1$ points, $r$ points on each line and exactly one line through each pair of points. Its incidence matrix $P$ satisfies $P^\trans P=(r-1)I+J$, so $|\det P|=r(r-1)^{(v-1)/2}$.
+
+For real $r\ge3$ set
+\begin{equation}\label{eq:planeconstant}
+ a=r-1,\qquad R=r^2,\qquad v=R-a,\qquad
+ \ell(r)=\frac12\left(\log a+\frac{\log(R/a)}{v}\right).
+\end{equation}
+For a nonsingular square binary matrix $C$, let $N_r(C)$ count the columns outside components of its incidence graph that are incidence graphs of projective planes of order $r-1$. A component of a nonsingular matrix is square, since otherwise some component has more columns than rows and is dependent.
+
+\begin{theorem}[Total sparsity and stability]\label{thm:stability}
+Let $C$ be any binary matrix of order $n$ with $w$ ones. For all real $r\ge3$,
+\begin{equation}\label{eq:alltangent}
+ |\det C|\le\exp\big(n\ell(r)+\ell'(r)(w-rn)\big),\qquad \ell'(r)>0 .
+\end{equation}
+Equality holds at positive order exactly for direct sums, up to row and column permutations, of incidence matrices of projective planes of order $r-1$. For every integer $r\ge3$ there is a constant $\epsilon_r>0$ such that for nonsingular $C$ the exponent in \eqref{eq:alltangent} can be decreased by $\epsilon_r N_r(C)$.
+\end{theorem}
+
+For context, see Scheinerman \cite[Section 9]{Schein} and Semonsen \cite[Section 3.1]{Sem} on fixed row sums, and Araujo, Balogh and Wang \cite[Theorem 3 and Section 6]{ABW} on total sparsity. At density three see also Kang \cite{Kang} and Iyer \cite[Theorem 4]{Iyer}. For the special case in which all row and column sums equal the same integer $r$, the spectral lemma of Iyer \cite[Section 8]{Iyer} already gives the plane constant at every $r\ge3$. Tripodo \cite[Theorem 1]{Tripodo} proved the same affine bound for every $w$, including the equality cases, at integer densities $3\le r\le14$. He reports a separate result for $r=16$ in Section 8. His argument uses a normalized Gram matrix and Hermite interpolation of the logarithm. We normalize on one side only. The resulting Gram matrix admits a \emph{diagonal} upper bound with unequal entries. Inverting after a scalar shift keeps the individual column degrees visible in the remainder of the logarithm. This gives an analytic proof for every real $r\ge3$ without a finite degree check. The loss in the inverse comparison also controls the total size of the exceptional components.
+
+\subsection{The diagonal comparison}
+The determinant bound is strict for a singular matrix, so assume $C$ nonsingular. Write $d_i,b_j$ for its row and column sums, and let $i\sim j$ mean $C_{ij}=1$. Put
+\[
+ M=rC^\trans\diag(d_i^{-1})C,\quad B=r\diag(b_j),\quad
+ H=M-aI,\quad L=B-M,\qquad m_j=M_{jj}.
+\]
+Then $M\one=B\one$, $\operatorname{tr}M=rn$, and $L$ is the Laplacian with weights $M_{jk}$ between distinct columns. Hence $0\prec M\preceq B$.
+
+For $z>0$ define
+\[
+ f(z)=\int_0^\infty\frac{ds}{(a+s)^2(z+s)},\qquad
+ c=f(R)=\frac{v/a-\log(R/a)}{v^2},\quad
+ \lambda=-Rf'(R)/c .
+\]
+Subtracting the linear Taylor polynomial in the integral for $\log z$ gives the exact identity
+\[
+ \log z=\log a+(z-a)/a-(z-a)^2f(z).
+\]
+With $p_i=d_i/r$ we obtain
+\begin{equation}\label{eq:resolvent}
+ 2\log|\det C|=n(\log a+1/a)+\sum_i\log p_i
+             -\operatorname{tr}(H f(M)H).
+\end{equation}
+For $B_s=B+sI$,
+\[
+ (M+sI)^{-1}
+ =B_s^{-1}+B_s^{-1}LB_s^{-1}
+   +B_s^{-1}L(M+sI)^{-1}LB_s^{-1}.
+\]
+The last term is positive semidefinite. Sandwich by $H$, take traces and integrate with weight $(a+s)^{-2}$. This gives
+\begin{align}
+ \operatorname{tr}(H f(M)H)
+ &\ge\sum_j f(rb_j)(H^2)_{jj}+\mathcal T,\label{eq:diagonal}\\
+ \mathcal T&=\int_0^\infty
+ \sum_{j<k} M_{jk}\left\|\frac{H e_j}{rb_j+s}
+             -\frac{H e_k}{rb_k+s}\right\|_2^2\,\frac{ds}{(a+s)^2} .\notag
+\end{align}
+In particular no commutation of $B$ with $M$ is needed.
+
+Let $t_i=r/d_i$. Then $m_j=\sum_{i\sim j}t_i$. Expanding the squares of the off-diagonal entries of $M$ gives
+\begin{align}
+ (H^2)_{jj}
+ &=(m_j-a)^2+\sum_{i\sim j}(d_i-1)t_i^2+E_j\notag\\
+ &=Q(m_j,b_j)-U_j+E_j,\label{eq:columncost}\\
+ Q(m,b)&=m^2-rm+a^2+b,\qquad U_j=\sum_{i\sim j}(t_i-1)^2.\notag
+\end{align}
+Here $E_j\ge0$ is the sum of cross terms from distinct rows containing $j$ and some common second column. In particular $E_j\ge2$ if all rows through $j$ have degree $r$ and some other column meets $j$ twice or more.
+
+\subsection{A supporting plane in two variables}
+We need
+\begin{align}
+ f(rb)Q(m,b)&\ge c\left(v+r(m-r)+(1-v\lambda/r)(b-r)
+                       +\frac{\omega(b-r)^2}{1+\lambda(b-r)/r}\right),\label{eq:supporting}\\
+ \omega&=\lambda\big(\lambda(v/r^2-1/4)-1/r\big)>0\notag
+\end{align}
+for $b\ge1$. Normalize $(a+s)^{-2}(R+s)^{-1}ds$ to a probability measure. Then $u=R/(R+s)$ has mean $\lambda$ and density proportional to $u/(R-vu)^2$ on $[0,1]$. Hence $2/3\le\lambda<1$, since the increasing weight $(R-vu)^{-2}$ increases the mean under density $2u$. This follows also by integrating the product of differences of the two increasing functions at two independent samples. Thus
+\[
+ \lambda(v/r^2-1/4)-1/r\ge(3r^2-10r+4)/(6r^2)>0 .
+\]
+Jensen's inequality yields
+\[
+ f(rb)/c=\EE(1+u(b-r)/r)^{-1}\ge(1+\lambda(b-r)/r)^{-1}.
+\]
+Now $Q>0$ since $a>r/2$. With $x=m-r$ and $y=b-r$ the identity
+\[
+ Q(m,b)-(1+\lambda y/r)\big(v+rx+(1-v\lambda/r)y\big)
+  =(x-\lambda y/2)^2+\omega y^2
+\]
+proves \eqref{eq:supporting}.
+
+We next pay for $U_j$ out of the loss from the row degrees. Define
+\[
+ \rho(p)=\frac{p(p-1-\log p)}{(p-1)^2}
+       =\int_0^1\frac{pt}{1+(p-1)t}\,dt
+\]
+by continuity at one. The integral is increasing in $p$. Moreover
+\[
+ \rho(1/r)=\int_0^1\frac{t\,dt}{r-at}\ge\frac3{2(r+2)}
+ >\frac{3r-2}{6a^2}\ge\frac r a\int_0^1\frac{t\,dt}{a+t}=r f(r).
+\]
+Use Jensen's inequality under density $2t$ for the first comparison and the chord bound for $1/(a+t)$ for the last one. The middle inequality reduces to $6r^2-22r+13>0$. Thus $\mu=\rho(1/r)-rf(r)>0$. Since $f$ is decreasing and $p_i\ge1/r$,
+\[
+ \sum_j f(rb_j)U_j
+ \le rf(r)\sum_i \frac{(p_i-1)^2}{p_i}
+ \le\sum_i(p_i-1-\log p_i)-\mu\sum_i\frac{(p_i-1)^2}{p_i}.
+\]
+
+\subsection{The loss away from projective planes}
+Combining \eqref{eq:resolvent}--\eqref{eq:supporting} gives
+\begin{align}
+ 2\log|\det C|
+ &\le 2n\ell(r)+2\ell'(r)(w-rn)-\mathcal E,\label{eq:losses}\\
+ \mathcal E
+ &=\mu\sum_i\frac{(p_i-1)^2}{p_i}
+  +c\omega\sum_j\frac{(b_j-r)^2}{1+\lambda(b_j-r)/r}
+  +\sum_j f(rb_j)E_j+\mathcal T .\notag
+\end{align}
+Indeed $\sum_j(m_j-r)=0$, $\log a+1/a-cv=2\ell(r)$ and direct differentiation gives
+\[
+ 2\ell'(r)=2/r-1/a+(2r-1)c=1/r+c(v\lambda/r-1)>0 .
+\]
+Here $f'(R)$ differentiates in the argument with $a$ fixed, so $c\lambda=(2Rc-1/a)/v$. This proves \eqref{eq:alltangent}. For nonintegral $r$ equality is impossible by the first term of $\mathcal E$.
+
+Suppose now $r$ is integral. Remove all projective-plane components of order $r-1$, which contribute equality and zero loss. Write $n'$ for the order left. Call a column good if it has degree $r$, all rows meeting it have degree $r$ and it meets any other column at most once. Call columns neighbors when they meet. We show that all but $O_r(\mathcal E)$ columns are good and have only good neighbors.
+
+Indeed the first two terms in $\mathcal E$ bound, up to constants depending only on $r$, the sums of the degrees of irregular rows and of irregular columns. For positive integers $d\ne r$, one has $|d-r|/d\ge1/(r+1)$, and the two denominators in \eqref{eq:losses} grow at most linearly in the corresponding degree. There are at most $\sum_{d_i\ne r}d_i$ columns meeting an irregular row. A remaining bad column of degree $r$ costs at least $2c$ by \eqref{eq:columncost}. Hence even the sum of the degrees of bad columns is $O_r(\mathcal E)$. A bad column of degree $b_j$ has at most $(r-1)b_j$ good neighbors, since they can meet only through regular rows. This proves the claim.
+
+For a good column $j$, $H e_j$ is the indicator of its closed neighborhood $S_j$, of size $v$. Suppose all its neighbors are good. If all $S_k$ for $k\in S_j$ coincide, these columns are an isolated component. They meet $v$ rows of degree $r$ and satisfy $P^\trans P=aI+J$ on this component. The component is a projective plane, a contradiction. Indeed the column sums and row sums are $r$, and conjugating the Gram identity by $P$ gives $PP^\trans=aI+J$ as well. Thus some good neighbor $k$ has $\|H e_j-H e_k\|_2^2\ge2$. Its pair contributes at least $-2f'(R)>0$ to $\mathcal T$ in \eqref{eq:diagonal}. Each pair is charged at most twice. Consequently $n'=O_r(\mathcal E)$, proving stability and the equality characterization in Theorem~\ref{thm:stability}.
+
+
+\begin{corollary}
+Fix an integer $r\ge3$. For some $\delta_r>0$, every nonsingular binary matrix $C$ of order $n$ with at most $rn$ ones satisfies
+\[
+ \operatorname{den}(C^{-1})\le \exp\big((\ell(r)-\delta_r)n\big),
+\]
+where $\operatorname{den}$ denotes the least common denominator of all entries.
+\end{corollary}
+\begin{proof}
+Remove the plane components. The same budget per column on average holds on the remaining matrix. Its inverse denominator divides its determinant in absolute value, to which Theorem~\ref{thm:stability} applies. Each plane component $P$ has inverse $(P^\trans-J/r)/(r-1)$, hence denominator at most $r(r-1)$. Since $v^{-1}\log(r(r-1))<\ell(r)$, take the smaller of the two gaps. The denominator of a direct sum divides the product of the component denominators.
+\end{proof}
+
+\subsection*{Status}
+This is a self-contained reading copy of part of \emph{Realizing fractional covering numbers with few edges}. It is not a separate submission. Generative AI systems produced the derivations and text. Independent human verification is pending.
+
+\begin{thebibliography}{99}
+\bibitem{ABW}
+I.~Araujo, J.~Balogh and Y.~Wang,
+\href{https://doi.org/10.1016/j.laa.2022.03.020}{Maximum determinant and permanent of sparse 0--1 matrices},
+\emph{Linear Algebra Appl.} \textbf{645} (2022), 194--228.
+\href{https://arxiv.org/abs/2011.01892}{arXiv:2011.01892}.
+
+\bibitem{Iyer}
+S.~Iyer,
+\href{https://github.com/srijitiyer/sparse-01-permanent-determinant/blob/339f9eeff2d9c8860a51b0699fbeb9ae006ec325/paper/main.tex}{Permanents and determinants of sparse 0--1 matrices: the conjectures of Ara\'ujo--Balogh--Wang and Bruhn--Rautenbach},
+preprint, 1 December 2026.
+
+\bibitem{Kang}
+M.~Kang,
+\href{https://doi.org/10.5281/zenodo.24454001}{MathDB 348549---sparse 0--1 determinants},
+Zenodo 24454001 (23 November 2026), research note.
+
+\bibitem{Schein}
+D.~Scheinerman, Maximal determinants of sparse zero-one matrices,
+\href{https://arxiv.org/abs/1902.09644v3}{arXiv:1902.09644v3} (2019).
+
+\bibitem{Sem}
+J.~Semonsen, An asymptotic determinant bound on 0--1 matrices with fixed row sums,
+\href{https://arxiv.org/abs/2002.02482v2}{arXiv:2002.02482v2} (2020).
+
+\bibitem{Tripodo}
+J.~Tripodo, Projective-plane determinant bounds for sparse binary matrices,
+\href{https://hexagonmath.org/pdf/2610.00457v2}{Hexagon 2610.00457v2} (2026), preprint.
+\end{thebibliography}
+\end{document}
